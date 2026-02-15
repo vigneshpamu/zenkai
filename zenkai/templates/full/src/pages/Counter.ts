@@ -2,9 +2,9 @@
  * Counter Page
  */
 
-import { signal } from '@zen/zenkai'
-import { computed } from '@zen/zenkai'
-import { html } from '@zen/zenkai/dom'
+import { signal } from 'zenkai-js'
+import { computed } from 'zenkai-js'
+import { html } from 'zenkai-js/dom'
 import { appStore } from '../main'
 
 export function Counter() {

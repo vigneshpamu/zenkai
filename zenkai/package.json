@@ -1,18 +1,18 @@
 {
-  "name": "@zen/zenkai",
-  "version": "0.1.0",
+  "name": "zenkai-js",
+  "version": "0.2.0",
   "description": "A modern frontend library with signals-based reactivity, template strings syntax, and built-in routing + state management",
   "type": "module",
-  "main": "./dist/zenkai.cjs",
-  "module": "./dist/zenkai.js",
+  "main": "./dist/zenkai-js.cjs",
+  "module": "./dist/zenkai-js.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "zenkai": "./bin/cli.js"
+    "zenkai-js": "./bin/cli.js"
   },
   "exports": {
     ".": {
-      "import": "./dist/zenkai.js",
-      "require": "./dist/zenkai.cjs",
+      "import": "./dist/zenkai-js.js",
+      "require": "./dist/zenkai-js.cjs",
       "types": "./dist/index.d.ts"
     },
     "./core": {
@@ -67,12 +67,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vigneshpamu/zenkai.git"
+    "url": "https://github.com/vigneshpamu/zenkai-js.git"
   },
   "bugs": {
-    "url": "https://github.com/vigneshpamu/zenkai/issues"
+    "url": "https://github.com/vigneshpamu/zenkai-js/issues"
   },
-  "homepage": "https://github.com/vigneshpamu/zenkai#readme",
+  "homepage": "https://github.com/vigneshpamu/zenkai-js#readme",
   "publishConfig": {
     "access": "public"
   },
@@ -93,7 +93,7 @@
   },
   "size-limit": [
     {
-      "path": "dist/zenkai.js",
+      "path": "dist/zenkai-js.js",
       "limit": "30 KB"
     }
   ]

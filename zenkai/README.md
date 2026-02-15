@@ -4,7 +4,7 @@
 
 A lightweight frontend library with signals-based reactivity, template string syntax, and built-in routing + state management.
 
-[![npm version](https://img.shields.io/npm/v/@zen/zenkai.svg)](https://www.npmjs.com/package/@zen/zenkai)
+[![npm version](https://img.shields.io/npm/v/zenkai-js.svg)](https://www.npmjs.com/package/zenkai-js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
@@ -13,7 +13,7 @@ A lightweight frontend library with signals-based reactivity, template string sy
 
 ```bash
 # Create a new project
-npx @zen/zenkai awaken my-app
+npx zenkai-js awaken my-app
 
 cd my-app
 npm run dev
@@ -74,7 +74,7 @@ effect(() => {
 **3. No Build Step Required**
 ```javascript
 // Works directly in browser - template strings are native JavaScript
-import { html, render } from 'zenkai/dom'
+import { html, render } from 'zenkai-js/dom'
 
 function App() {
   return html`<h1>Hello World</h1>`
@@ -121,7 +121,7 @@ function App() {
 ### Signals - Reactive State
 
 ```javascript
-import { signal, computed, effect } from '@zen/zenkai'
+import { signal, computed, effect } from 'zenkai-js'
 
 // Create reactive values
 const count = signal(0)
@@ -142,7 +142,7 @@ count.update(n => n + 1)
 ### Template Strings - No JSX Needed
 
 ```javascript
-import { html, render } from '@zen/zenkai/dom'
+import { html, render } from 'zenkai-js/dom'
 
 function Counter() {
   const count = signal(0)
@@ -163,7 +163,7 @@ render(Counter, document.getElementById('app'))
 ### Built-in Router
 
 ```javascript
-import { createRouter, Link, useParams } from '@zen/zenkai/router'
+import { createRouter, Link, useParams } from 'zenkai-js/router'
 
 const router = createRouter({
   routes: [
@@ -182,7 +182,7 @@ function UserProfile() {
 ### Built-in State Management
 
 ```javascript
-import { createStore } from '@zen/zenkai/store'
+import { createStore } from 'zenkai-js/store'
 
 const store = createStore({
   state: { count: 0 },
@@ -243,10 +243,10 @@ store.actions.increment()
 
 ```bash
 # Using the CLI
-npx @zen/zenkai awaken my-app
+npx zenkai-js awaken my-app
 
 # Or install manually
-npm install @zen/zenkai
+npm install zenkai-js
 ```
 
 ---

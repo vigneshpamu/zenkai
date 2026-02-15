@@ -17,7 +17,7 @@ import { execSync } from 'child_process'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // CLI version from package.json
-const VERSION = '0.1.0'
+const VERSION = '0.1.8'
 
 // Templates available
 const TEMPLATES = ['default', 'minimal', 'full'] as const
@@ -89,13 +89,19 @@ function parseArgs(): { command: string | null; projectName: string | null; flag
       flags.version = true
     } else if (arg.startsWith('--')) {
       const key = arg.slice(2)
-      const nextArg = args[i + 1]
 
-      if (nextArg && !nextArg.startsWith('--') && !nextArg.startsWith('-')) {
-        flags[key] = nextArg
-        i++
+      // Handle --key=value syntax
+      if (key.includes('=')) {
+        const [flagKey, flagValue] = key.split('=')
+        flags[flagKey] = flagValue
       } else {
-        flags[key] = true
+        const nextArg = args[i + 1]
+        if (nextArg && !nextArg.startsWith('--') && !nextArg.startsWith('-')) {
+          flags[key] = nextArg
+          i++
+        } else {
+          flags[key] = true
+        }
       }
     } else if (arg.startsWith('-')) {
       flags[arg.slice(1)] = true
@@ -232,16 +238,33 @@ async function createProject(options: ProjectOptions): Promise<void> {
   console.log()
   console.log(kleur.dim('Awakening your project...'))
 
+  // Get template directory
+  const templateDir = path.join(__dirname, '..', 'templates', template)
+
+  // Check if template exists
+  if (!fs.existsSync(templateDir)) {
+    console.log(kleur.red(`Template "${template}" not found.`))
+    console.log(kleur.dim('Please ensure zenkai-js is installed correctly.'))
+    process.exit(1)
+  }
+
   // Create project directory
   fs.ensureDirSync(targetDir)
 
-  // Get template directory (relative to bin/cli.js)
-  const templateDir = path.join(__dirname, '..', 'templates', template)
-
   // Copy template files
-  await fs.copy(templateDir, targetDir, {
-    filter: (src) => !src.includes('node_modules'),
-  })
+  try {
+    fs.copySync(templateDir, targetDir, {
+      filter: (src) => {
+        // Only skip node_modules that are INSIDE the template directory
+        // Not the node_modules in the npm cache path
+        const relativePath = path.relative(templateDir, src)
+        return !relativePath.split(path.sep).includes('node_modules')
+      },
+    })
+  } catch (error) {
+    console.log(kleur.red('Failed to copy template files:'), error)
+    process.exit(1)
+  }
 
   // Update package.json with project name
   const packageJsonPath = path.join(targetDir, 'package.json')

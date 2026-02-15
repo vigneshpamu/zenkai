@@ -2,8 +2,8 @@
  * 404 Not Found Page
  */
 
-import { html } from '@zen/zenkai/dom'
-import { Link } from '@zen/zenkai/router'
+import { html } from 'zenkai-js/dom'
+import { Link } from 'zenkai-js/router'
 
 export function NotFound() {
   return html`

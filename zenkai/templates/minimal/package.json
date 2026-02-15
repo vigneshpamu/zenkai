@@ -1,5 +1,5 @@
 {
-  "name": "my-zenkai-app",
+  "name": "my-zenkai-js-app",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@zen/zenkai": "^0.1.0"
+    "zenkai-js": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.3.0",

@@ -1,5 +1,5 @@
-import { signal } from '@zen/zenkai'
-import { html, render } from '@zen/zenkai/dom'
+import { signal } from 'zenkai-js'
+import { html, render } from 'zenkai-js/dom'
 
 function App() {
   const count = signal(0)

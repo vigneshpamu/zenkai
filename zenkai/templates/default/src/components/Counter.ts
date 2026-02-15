@@ -6,8 +6,8 @@
  * - computed: creates derived state
  */
 
-import { signal, computed } from '@zen/zenkai'
-import { html } from '@zen/zenkai/dom'
+import { signal, computed } from 'zenkai-js'
+import { html } from 'zenkai-js/dom'
 
 export function Counter() {
   // Create reactive state

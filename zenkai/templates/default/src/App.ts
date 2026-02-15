@@ -4,8 +4,8 @@
  * This is the root component of your Zenkai application.
  */
 
-import { signal, computed } from '@zen/zenkai'
-import { html } from '@zen/zenkai/dom'
+import { signal, computed } from 'zenkai-js'
+import { html } from 'zenkai-js/dom'
 import { Counter } from './components/Counter'
 
 export function App() {
@@ -22,7 +22,7 @@ export function App() {
 
       <footer>
         <p>
-          Built with <a href="https://github.com/zenkai" target="_blank">Zenkai</a>
+          Built with <a href="https://github.com/zenkai-js" target="_blank">Zenkai</a>
           • Edit <code>src/App.ts</code> to get started
         </p>
       </footer>

@@ -7,9 +7,9 @@
  * - Multiple pages
  */
 
-import { render, html } from '@zen/zenkai/dom'
-import { createRouter, setRouter, Link } from '@zen/zenkai/router'
-import { createStore } from '@zen/zenkai/store'
+import { render, html } from 'zenkai-js/dom'
+import { createRouter, setRouter, Link } from 'zenkai-js/router'
+import { createStore } from 'zenkai-js/store'
 
 import { Home } from './pages/Home'
 import { Counter } from './pages/Counter'

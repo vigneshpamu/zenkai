@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenkai Counter Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #f5f5f5;
+    }
+    .counter {
+      text-align: center;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .counter h1 {
+      font-size: 3rem;
+      margin: 1rem 0;
+    }
+    .counter button {
+      font-size: 1.2rem;
+      padding: 0.5rem 1.5rem;
+      margin: 0.5rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: #007bff;
+      color: white;
+    }
+    .counter button:hover {
+      background: #0056b3;
+    }
+    .info {
+      margin-top: 1rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    // Zenkai - Counter Example
+    // This demonstrates signals, computed values, effects, and DOM rendering
+
+    // Simple reactivity implementation for demo
+    const signals = new Map()
+    let activeEffect = null
+
+    function signal(initialValue) {
+      const id = Math.random()
+      const subscribers = new Set()
+      let value = initialValue
+
+      const read = () => {
+        if (activeEffect) {
+          subscribers.add(activeEffect)
+        }
+        return value
+      }
+
+      read.set = (newValue) => {
+        if (Object.is(value, newValue)) return
+        value = newValue
+        subscribers.forEach(fn => fn())
+      }
+
+      read.update = (fn) => read.set(fn(value))
+      signals.set(id, { read, subscribers })
+
+      return read
+    }
+
+    function computed(fn) {
+      let cached
+      let dirty = true
+
+      const read = () => {
+        if (dirty) {
+          cached = fn()
+          dirty = false
+        }
+        return cached
+      }
+
+      // Track dependencies
+      const prevEffect = activeEffect
+      activeEffect = () => { dirty = true }
+      fn()
+      activeEffect = prevEffect
+
+      return read
+    }
+
+    function effect(fn) {
+      activeEffect = fn
+      fn()
+      activeEffect = null
+      return () => {} // dispose
+    }
+
+    // HTML template helper
+    function html(strings, ...values) {
+      let result = strings[0]
+      values.forEach((value, i) => {
+        if (typeof value === 'function') {
+          value = value()
+        }
+        result += value + strings[i + 1]
+      })
+
+      const template = document.createElement('template')
+      template.innerHTML = result
+      return template.content.cloneNode(true)
+    }
+
+    function render(component, container) {
+      container.innerHTML = ''
+      container.appendChild(component())
+    }
+
+    // Counter Component
+    function Counter() {
+      const count = signal(0)
+      const doubled = computed(() => count() * 2)
+
+      // Re-render on count change
+      effect(() => {
+        count() // track dependency
+        render(renderCounter, document.getElementById('app'))
+      })
+
+      function renderCounter() {
+        const el = document.createElement('div')
+        el.className = 'counter'
+        el.innerHTML = `
+          <h1>Count: ${count()}</h1>
+          <p class="info">Doubled: ${doubled()}</p>
+          <button id="increment">Increment</button>
+          <button id="decrement">Decrement</button>
+          <button id="reset">Reset</button>
+        `
+
+        el.querySelector('#increment').addEventListener('click', () => {
+          count.update(n => n + 1)
+        })
+
+        el.querySelector('#decrement').addEventListener('click', () => {
+          count.update(n => n - 1)
+        })
+
+        el.querySelector('#reset').addEventListener('click', () => {
+          count.set(0)
+        })
+
+        return el
+      }
+
+      return renderCounter
+    }
+
+    // Mount the app
+    Counter()()
+  </script>
+</body>
+</html>
